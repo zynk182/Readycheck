@@ -1,7 +1,7 @@
 # Readycheck
 Readycheck is an addon that is based off FFXIV's readycheck with only basic function for FFXI. 
 
-# ReadyCheck v1.14
+# ReadyCheck v1.1.5
 
 FFXIV-style Ready Check addon for CatEyeXI / Ashita v4.
 
@@ -162,7 +162,7 @@ This prevents dismissed or stale Trusts from blocking completion.
 
 ## Version History
 
-### v1.14
+### v1.1.4
 
 * Added FFXIV-style popup
 * Added party-wide ready checks
@@ -174,6 +174,11 @@ This prevents dismissed or stale Trusts from blocking completion.
 * Simplified Yes / No response workflow
 
 ---
+
+### v1.1.5
+
+* Added more Trust to ignore list
+* Added alliance support
 
 ## Credits
 
