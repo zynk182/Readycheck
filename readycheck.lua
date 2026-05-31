@@ -1,6 +1,6 @@
 addon.name      = 'readycheck'
 addon.author    = 'Kegfreak'
-addon.version   = '1.1.4'
+addon.version   = '1.1.5'
 addon.desc      = 'Simple party-chat ready check for CatEyeXI parties.'
 
 require('common')
@@ -23,16 +23,61 @@ local VERSION = '1'
 local INCLUDE_TRUSTS = false
 
 local TRUST_NAMES = {
-    ['Excenmille'] = true, ['Naji'] = true, ['Ayame'] = true, ['Curilla'] = true,
-    ['Volker'] = true, ['Trion'] = true, ['Zeid'] = true, ['Lion'] = true,
-    ['Tenzen'] = true, ['Shantotto'] = true, ['Shantotto II'] = true,
-    ['Kupipi'] = true, ['Valaineral'] = true, ['Joachim'] = true, ['Ulmia'] = true,
-    ['Apururu'] = true, ['Koru-Moru'] = true, ['Qultada'] = true, ['Sylvie'] = true,
-    ['Arciela'] = true, ['Iroha'] = true, ['Iroha II'] = true, ['Selh\'teus'] = true,
-    ['Aldo'] = true, ['Mihli Aliapoh'] = true, ['Semih Lafihna'] = true,
-    ['Rahal'] = true, ['Luzaf'] = true, ['Najelith'] = true, ['Prishe'] = true,
-    ['Nashmeira'] = true, ['Lilisette'] = true, ['Karaha-Baruha'] = true,
-    ['Rughadjeen'] = true, ['Gessho'] = true, ['Robel-Akbel'] = true,
+    -- San d'Oria
+    ['Excenmille'] = true, ['Excenmille (S)'] = true, ['Trion'] = true,
+    ['Curilla'] = true, ['Pieuje'] = true, ['Rahal'] = true,
+
+    -- Bastok
+    ['Naji'] = true, ['Volker'] = true, ['Cid'] = true, ['Ayame'] = true,
+    ['Iron Eater'] = true,
+
+    -- Windurst
+    ['Kupipi'] = true, ['Nanaa Mihgo'] = true, ['Ajido-Marujido'] = true,
+    ['Apururu'] = true, ['Apururu (UC)'] = true, ['Semih Lafihna'] = true,
+    ['Karaha-Baruha'] = true, ['Shantotto'] = true, ['Shantotto II'] = true,
+    ['Domina Shantotto'] = true, ['Star Sibyl'] = true,
+
+    -- Zilart / Promathia
+    ['Lion'] = true, ['Lion II'] = true, ['Zeid'] = true, ['Zeid II'] = true,
+    ['Aldo'] = true, ['Prishe'] = true, ['Prishe II'] = true,
+    ['Selh\'teus'] = true, ['Ulmia'] = true, ['Tenzen'] = true, ['Tenzen II'] = true,
+
+    -- Aht Urhgan
+    ['Nashmeira'] = true, ['Nashmeira II'] = true, ['Aphmau'] = true,
+    ['Aphmau (UC)'] = true, ['Ovjang'] = true, ['Mnejing'] = true,
+    ['Luzaf'] = true, ['Rughadjeen'] = true, ['Najelith'] = true,
+    ['Gessho'] = true, ['Mihli Aliapoh'] = true, ['Abquhbah'] = true,
+
+    -- Wings of the Goddess
+    ['Lilisette'] = true, ['Lilisette II'] = true, ['Portia'] = true,
+    ['Robel-Akbel'] = true, ['Lehko Habhoka'] = true, ['Romaa Mihgo'] = true,
+    ['Kayeel-Payeel'] = true, ['Makki-Chebukki'] = true, ['Adelheid'] = true,
+
+    -- Seekers / Rhapsodies
+    ['Arciela'] = true, ['Arciela II'] = true, ['Iroha'] = true, ['Iroha II'] = true,
+    ['Morimar'] = true, ['Darrcuiln'] = true, ['Ingrid'] = true, ['Ingrid II'] = true,
+    ['Rosulatia'] = true, ['Teodor'] = true, ['August'] = true,
+    ['Balamor'] = true, ['Balamor II'] = true,
+
+    -- Ark Angels / AA
+    ['ArkEV'] = true, ['ArkHM'] = true, ['ArkMR'] = true, ['ArkTT'] = true,
+    ['ArkGK'] = true, ['AAEV'] = true, ['AAHM'] = true, ['AAMR'] = true,
+    ['AATT'] = true, ['AAGK'] = true,
+
+    -- Unity / RoE / Event / Support
+    ['Joachim'] = true, ['Uka Totlihn'] = true, ['Flaviria'] = true,
+    ['Mumor'] = true, ['Mumor II'] = true, ['Koru-Moru'] = true,
+    ['Qultada'] = true, ['Sylvie'] = true, ['Sylvie (UC)'] = true,
+    ['Yoran-Oran'] = true, ['Yoran-Oran (UC)'] = true, ['Cherukiki'] = true,
+    ['Monberaux'] = true, ['King of Hearts'] = true, ['Amchuchu'] = true,
+    ['Valaineral'] = true, ['Brygid'] = true, ['Sakura'] = true,
+    ['Moogle'] = true,
+
+    -- Misc / Common private-server spellings
+    ['Babban'] = true, ['Gilgamesh'] = true, ['Noillurie'] = true,
+    ['Elivira'] = true, ['Lhu Mhakaracca'] = true, ['Ferreous Coffin'] = true,
+    ['Rainemard'] = true, ['Maat'] = true, ['Maat (UC)'] = true,
+    ['D. Shantotto'] = true,
 }
 
 local state = {
@@ -191,10 +236,16 @@ local function get_party_names()
 
     local ok = pcall(function()
         local party = AshitaCore:GetMemoryManager():GetParty()
-        for i = 0, 5 do
+
+        -- Party + alliance slots
+        for i = 0, 17 do
             local name = trim(party:GetMemberName(i) or '')
+
             if name ~= '' and not seen[name] then
-                if slot_has_active_member(party, i) and not is_known_trust_name(name) then
+                if slot_has_active_member(party, i)
+                    and not is_known_trust_name(name)
+                    and not looks_like_trust_name(name) then
+
                     seen[name] = true
                     table.insert(names, name)
                 end
